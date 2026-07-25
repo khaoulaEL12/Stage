@@ -1,0 +1,75 @@
+/* Container global */
+.container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Styles de la table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th {
+  background-color: #f8f9fa;
+  color: #333;
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Styles des formulaires */
+form {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border: 1px solid #ddd;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  flex: 1;
+}
+
+/* Boutons */
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.btn-add { background-color: #007bff; color: white; }
+.btn-add:hover { background-color: #0056b3; }
+
+.btn-validate { background-color: #28a745; color: white; }
+.btn-refuse { background-color: #dc3545; color: white; }
+
+/* Couleurs de statut pour les congés */
+.status-validé { color: #28a745; font-weight: bold; }
+.status-refusé { color: #dc3545; font-weight: bold; }
+.status-attente { color: #ffc107; font-weight: bold; }

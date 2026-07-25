@@ -1,0 +1,36 @@
+<div class="p-6">
+  <!-- FORMULAIRE D'AJOUT -->
+  <div class="bg-white p-6 rounded-lg shadow-sm border mb-8">
+    <h2 class="text-xl font-bold mb-4">Ajouter un employé</h2>
+    <div class="flex gap-4">
+      <input [(ngModel)]="nouveauEmploye.matricule" placeholder="Matricule" class="border p-2 rounded w-full">
+      <input [(ngModel)]="nouveauEmploye.nom" placeholder="Nom" class="border p-2 rounded w-full">
+      <input [(ngModel)]="nouveauEmploye.prenom" placeholder="Prénom" class="border p-2 rounded w-full">
+      <button (click)="addEmploye()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">Ajouter</button>
+    </div>
+  </div>
+
+  <!-- TABLEAU -->
+  <table class="w-full text-left border-collapse bg-white shadow-sm rounded-lg overflow-hidden">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="p-4 border">Matricule</th>
+        <th class="p-4 border">Nom</th>
+        <th class="p-4 border">Prénom</th>
+        <th class="p-4 border">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employes" class="border-b hover:bg-gray-50">
+        <td class="p-4 border">{{ emp.matricule }}</td>
+        <td class="p-4 border">{{ emp.nom }}</td>
+        <td class="p-4 border">{{ emp.prenom }}</td>
+        <td class="p-4 border space-x-3">
+          <!-- On passe l'objet complet 'emp' aux fonctions -->
+          <button (click)="startEdit(emp)" class="text-blue-600 font-semibold hover:underline">Modifier</button>
+          <button (click)="deleteEmploye(emp)" class="text-red-600 font-semibold hover:underline">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

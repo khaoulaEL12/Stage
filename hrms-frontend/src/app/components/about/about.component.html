@@ -1,0 +1,79 @@
+<div class="min-h-screen bg-white text-gray-800 font-sans">
+  
+  <!-- NAVBAR -->
+  <header class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl font-black tracking-tight text-gray-900">FY<span class="text-blue-600">.</span>computing</span>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+      <a routerLink="/home" class="hover:text-blue-600 transition">Home</a>
+      <a routerLink="/about" class="text-gray-900 font-semibold">About Us</a>
+      <a href="/contact" class="hover:text-blue-600 transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-6">
+      <button class="text-gray-600 hover:text-gray-900">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </button>
+      <a routerLink="/login" class="bg-gray-900 hover:bg-blue-600 text-white text-sm font-medium px-6 py-2.5 rounded-full shadow-md transition">
+        Login
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO ABOUT SECTION -->
+  <main class="max-w-7xl mx-auto px-6 py-6">
+    <div class="relative rounded-3xl overflow-hidden bg-[#e6f0ed] min-h-[450px] flex items-center">
+      
+      <!-- Image de fond illustrative -->
+      <div class="absolute inset-0 bg-cover bg-center lg:left-1/3 opacity-90" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200');">
+        <div class="absolute inset-0 bg-blue-900/10"></div>
+      </div>
+
+      <!-- Carte de texte superposée à gauche -->
+      <div class="relative z-10 w-full lg:w-7/12 m-6 lg:ml-12 bg-white/90 backdrop-blur-md p-8 md:p-12 rounded-3xl shadow-xl flex flex-col justify-center">
+        <span class="text-xs font-bold tracking-widest text-blue-600 uppercase mb-3">À propos de nous</span>
+        <h1 class="text-4xl md:text-5xl font-black text-gray-900 tracking-tight leading-tight mb-4">
+          Innovating Digital Solutions <br>
+          <span class="text-blue-600">For Modern Enterprises.</span>
+        </h1>
+        <p class="text-gray-600 text-sm md:text-base leading-relaxed">
+          Chez <strong>FY Computing</strong>, nous transformons la complexité technologique en solutions fluides. Spécialisés dans les architectures logicielles modernes et les plateformes de gestion RH, nous aidons les organisations à gagner en efficacité et en précision.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- SECTION NOS VALEURS / EXPERTISE -->
+  <section class="max-w-7xl mx-auto px-6 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h2 class="text-3xl font-black text-gray-900 mb-4">Notre Vision & Nos Valeurs</h2>
+      <p class="text-gray-500 text-sm">L'excellence technique au service de la performance humaine et organisationnelle.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm">
+        <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-xl mb-6 shadow-md">🚀</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Innovation Continue</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Utilisation des technologies de pointe (Angular, Spring Boot, Flask) pour concevoir des applications scalables et durables.</p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm">
+        <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-xl mb-6 shadow-md">🎯</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Orientation Utilisateur</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Une attention particulière portée à l'expérience utilisateur (UX/UI) pour simplifier les tâches administratives quotidiennes.</p>
+      </div>
+
+      <div class="bg-gray-50 p-8 rounded-3xl border border-gray-100 shadow-sm">
+        <div class="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center text-xl mb-6 shadow-md">🛡️</div>
+        <h3 class="font-bold text-gray-900 text-lg mb-2">Sécurité & Fiabilité</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Protection rigoureuse des données sensibles d'entreprise et gestion sécurisée des accès par rôles.</p>
+      </div>
+    </div>
+  </section>
+
+</div>

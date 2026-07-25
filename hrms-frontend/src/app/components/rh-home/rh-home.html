@@ -1,0 +1,73 @@
+<div class="min-h-screen bg-gray-50 text-gray-800 font-sans flex">
+  
+  <!-- SIDEBAR VERTICALE À GAUCHE -->
+  <aside class="w-64 bg-[#111827] text-white flex flex-col justify-between p-6 shrink-0 shadow-lg">
+    
+    <!-- Haut de la Sidebar : Logo & Titre -->
+    <div>
+      <div class="flex items-center gap-3 mb-10">
+        <div class="bg-blue-600 text-white font-black px-3 py-1.5 rounded-lg text-sm tracking-wider">FY</div>
+        <div>
+          <span class="text-base font-bold tracking-tight block">Computing</span>
+          <span class="text-blue-400 text-xs font-semibold uppercase tracking-wider">Espace RH</span>
+        </div>
+      </div>
+
+      <!-- Liens de navigation verticale -->
+      <nav class="space-y-2">
+        <a routerLink="" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="bg-blue-600 text-white font-semibold shadow-md" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition">
+      <span>🏠</span> Accueil
+       </a>
+        <a routerLink="employes" routerLinkActive="bg-blue-600 text-white font-semibold shadow-md" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition">
+          <span>👥</span> Employés
+        </a>
+        <a routerLink="conges" routerLinkActive="bg-blue-600 text-white font-semibold shadow-md" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition">
+          <span>🏖️</span> Congés
+        </a>
+        <a routerLink="contrats" routerLinkActive="bg-blue-600 text-white font-semibold shadow-md" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition">
+          <span>📄</span> Contrats
+        </a>
+        <a routerLink="absences" routerLinkActive="bg-blue-600 text-white font-semibold shadow-md" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition">
+          <span>⚠️</span> Absences
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bas de la Sidebar : Déconnexion -->
+    <div>
+      <a routerLink="/" class="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-2xl text-xs font-semibold text-gray-300 hover:text-white hover:bg-red-600/20 border border-gray-700 transition">
+        🚪 Déconnexion
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL À DROITE -->
+  <main class="flex-1 p-8 overflow-y-auto">
+    
+    <div class="space-y-8 max-w-7xl mx-auto">
+      
+      <!-- En-tête de bienvenue -->
+      <div class="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div>
+          <span class="text-xs font-bold tracking-widest text-blue-600 uppercase mb-1 block">Tableau de Bord RH</span>
+          <h1 class="text-3xl font-black text-gray-900">Bienvenue dans l'espace de gestion</h1>
+          <p class="text-gray-500 text-sm mt-1">Pilotez efficacement les dossiers du personnel, les congés et les contrats de FY Computing.</p>
+        </div>
+        <div class="flex gap-3">
+          <a routerLink="employes" class="bg-gray-900 hover:bg-blue-600 text-white text-sm font-medium px-6 py-3 rounded-2xl shadow-md transition">
+            Gérer les employés →
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CONTENEUR DES VUES FILLES -->
+    <div class="mt-8 max-w-7xl mx-auto">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+</div>

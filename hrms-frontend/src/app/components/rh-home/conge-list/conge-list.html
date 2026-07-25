@@ -1,0 +1,42 @@
+<div class="p-6">
+  <h2 class="text-xl font-bold mb-4">Gestion des Congés</h2>
+
+  <table class="w-full border-collapse border border-gray-300 bg-white shadow-sm rounded-lg overflow-hidden">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="border p-2">Matricule</th>
+        <th class="border p-2">Type</th>
+        <th class="border p-2">Dates</th>
+        <th class="border p-2">Statut</th>
+        <th class="border p-2 text-center">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of conges" class="border-b hover:bg-gray-50">
+        <!-- Supporte 'employe_matricule' ou 'matricule' selon votre API -->
+        <td class="border p-2">{{ c.employe_matricule || c.matricule }}</td>
+        <td class="border p-2">{{ c.type }}</td>
+        <td class="border p-2">{{ c.date_debut }} au {{ c.date_fin }}</td>
+        <td class="border p-2 font-bold" [ngClass]="{
+          'text-yellow-600': c.statut === 'En attente',
+          'text-green-600': c.statut === 'Validé', 
+          'text-red-600': c.statut === 'Refusé'
+        }">
+          {{ c.statut }}
+        </td>
+        <td class="border p-2 text-center">
+          <button *ngIf="c.statut === 'En attente'" 
+                  (click)="valider(c.id)" 
+                  class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 mr-2 rounded text-sm font-medium">
+            Valider
+          </button>
+          <button *ngIf="c.statut === 'En attente'" 
+                  (click)="refuser(c.id)" 
+                  class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm font-medium">
+            Refuser
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

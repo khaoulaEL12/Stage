@@ -1,0 +1,36 @@
+<div class="p-6">
+  <h2 class="text-xl font-bold mb-4">Gestion des Contrats</h2>
+
+  <!-- Formulaire -->
+  <form [formGroup]="contratForm" (ngSubmit)="add()" class="mb-6 bg-gray-50 p-4 rounded flex gap-2">
+    <input formControlName="matricule" placeholder="Matricule Employé" class="border p-2 rounded">
+    <select formControlName="type" class="border p-2 rounded">
+      <option value="CDI">CDI</option>
+      <option value="CDD">CDD</option>
+      <option value="Stage">Stage</option>
+    </select>
+    <input formControlName="date_debut" type="date" class="border p-2 rounded">
+    <input formControlName="salaire" type="number" placeholder="Salaire" class="border p-2 rounded">
+    <button type="submit" [disabled]="contratForm.invalid" class="bg-blue-600 text-white px-4 py-2 rounded">Ajouter</button>
+  </form>
+
+  <!-- Table -->
+  <table class="w-full border-collapse border border-gray-300">
+    <tr class="bg-gray-100">
+      <th class="border p-2">Matricule</th>
+      <th class="border p-2">Type</th>
+      <th class="border p-2">Début</th>
+      <th class="border p-2">Salaire</th>
+      <th class="border p-2">Action</th>
+    </tr>
+    <tr *ngFor="let c of contrats">
+      <td class="border p-2">{{ c.matricule }}</td>
+      <td class="border p-2">{{ c.type }}</td>
+      <td class="border p-2">{{ c.date_debut }}</td>
+      <td class="border p-2">{{ c.salaire }} DH</td>
+      <td class="border p-2">
+        <button (click)="delete(c.id)" class="text-red-600 font-bold">Supprimer</button>
+      </td>
+    </tr>
+  </table>
+</div>

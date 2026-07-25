@@ -1,0 +1,20 @@
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4 text-gray-700">Gestion des Absences</h2>
+  
+  <table class="w-full text-left border-collapse">
+    <thead>
+      <tr class="bg-gray-100">
+        <th class="p-3 border">Matricule</th>
+        <th class="p-3 border">Date</th>
+        <th class="p-3 border">Motif</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of absences" class="hover:bg-gray-50">
+        <td class="p-3 border">{{ a.matricule }}</td>
+        <td class="p-3 border">{{ a.date }}</td>
+        <td class="p-3 border">{{ a.motif }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,237 @@
+<div class="min-h-screen bg-gray-50 text-gray-800 font-sans p-6 md:p-10">
+  
+  <!-- EN-TÊTE DU TABLEAU DE BORD -->
+  <header class="max-w-7xl mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-xl font-black tracking-tight text-gray-900">FY<span class="text-blue-600">.</span>computing</span>
+        <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">Admin Space</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">Tableau de Bord Administrateur</h1>
+    </div>
+    
+    <div class="flex items-center gap-4">
+      <a routerLink="/" class="text-sm font-semibold text-gray-600 hover:text-gray-900 px-4 py-2.5 rounded-xl border border-gray-200 transition">
+        Déconnexion
+      </a>
+    </div>
+  </header>
+
+  <!-- SECTION DES STATISTIQUES GLOBALES -->
+  <section class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Employés -->
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Total Employés</p>
+        <h3 class="text-3xl font-black text-gray-900">{{ employees.length }}</h3>
+      </div>
+      <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-xl font-bold">👥</div>
+    </div>
+
+    <!-- Total RH -->
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Comptes RH</p>
+        <h3 class="text-3xl font-black text-gray-900">{{ users.length }}</h3>
+      </div>
+      <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-xl font-bold">🛡️</div>
+    </div>
+
+    <!-- Nombre de congés -->
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Congés Enregistrés</p>
+        <h3 class="text-3xl font-black text-gray-900">{{ totalConges }}</h3>
+      </div>
+      <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-xl font-bold">🏖️</div>
+    </div>
+
+    <!-- Nombre de contrats -->
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center justify-between">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Contrats Actifs</p>
+        <h3 class="text-3xl font-black text-gray-900">{{ totalContrats }}</h3>
+      </div>
+      <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-xl font-bold">📄</div>
+    </div>
+  </section>
+
+  <!-- NAVIGATION PAR ONGLET & BARRE DE RECHERCHE -->
+  <main class="max-w-7xl mx-auto bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8">
+    
+    <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+      <!-- Onglets de basculement -->
+      <div class="flex bg-gray-100 p-1 rounded-2xl w-full md:w-auto">
+        <button (click)="activeTab = 'rh'" [ngClass]="activeTab === 'rh' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 md:flex-initial px-6 py-2.5 rounded-xl text-sm font-bold transition">
+          Gestion des Utilisateurs RH
+        </button>
+        <button (click)="activeTab = 'employees'" [ngClass]="activeTab === 'employees' ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-900'" class="flex-1 md:flex-initial px-6 py-2.5 rounded-xl text-sm font-bold transition">
+          Gestion des Employés
+        </button>
+      </div>
+
+      <!-- Barre de recherche (visible sur l'onglet Employés ou global) -->
+      <div class="w-full md:w-72 relative" *ngIf="activeTab === 'employees'">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-gray-400">🔍</span>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Rechercher un employé..." class="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-600 transition">
+      </div>
+
+      <!-- Bouton d'ajout contextuel -->
+      <div>
+        <button *ngIf="activeTab === 'rh'" (click)="openAddModal('rh')" class="bg-gray-900 hover:bg-blue-600 text-white text-sm font-medium px-6 py-3 rounded-2xl shadow-md transition flex items-center gap-2">
+          <span>+</span> Créer un compte RH
+        </button>
+        <button *ngIf="activeTab === 'employees'" (click)="openAddModal('employee')" class="bg-gray-900 hover:bg-blue-600 text-white text-sm font-medium px-6 py-3 rounded-2xl shadow-md transition flex items-center gap-2">
+          <span>+</span> Ajouter un employé
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENU ONGLET 1 : UTILISATEURS RH -->
+    <div *ngIf="activeTab === 'rh'" class="overflow-x-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-gray-900">Liste des comptes RH</h2>
+        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">{{ users.length }} Compte(s)</span>
+      </div>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-gray-100 text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <th class="py-4 px-4">Nom</th>
+            <th class="py-4 px-4">Email</th>
+            <th class="py-4 px-4">Rôle</th>
+            <th class="py-4 px-4">Statut</th>
+            <th class="py-4 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50 text-sm">
+          <tr *ngFor="let user of users" class="hover:bg-gray-50/50 transition">
+            <td class="py-4 px-4 font-semibold text-gray-900">{{ user.nom }}</td>
+            <td class="py-4 px-4 text-gray-500">{{ user.email }}</td>
+            <td class="py-4 px-4"><span class="bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full">{{ user.role }}</span></td>
+            <td class="py-4 px-4">
+              <span [ngClass]="user.actif ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'" class="text-xs font-bold px-3 py-1 rounded-full">
+                {{ user.actif ? 'Actif' : 'Désactivé' }}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-right space-x-2">
+              <button (click)="toggleDeactivateUser(user)" [ngClass]="user.actif ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'" class="text-xs font-semibold px-3 py-2 rounded-xl transition">
+                {{ user.actif ? 'Désactiver' : 'Activer' }}
+              </button>
+              <button (click)="deleteUser(user.id)" class="text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-xl transition">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CONTENU ONGLET 2 : TOUS LES EMPLOYÉS -->
+    <div *ngIf="activeTab === 'employees'" class="overflow-x-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-gray-900">Répertoire des Employés</h2>
+        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">{{ filteredEmployees.length }} Employé(s) trouvé(s)</span>
+      </div>
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-gray-100 text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <th class="py-4 px-4">Nom</th>
+            <th class="py-4 px-4">Email</th>
+            <th class="py-4 px-4">Poste</th>
+            <th class="py-4 px-4">Département</th>
+            <th class="py-4 px-4">Statut</th>
+            <th class="py-4 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50 text-sm">
+          <tr *ngFor="let emp of filteredEmployees" class="hover:bg-gray-50/50 transition">
+            <td class="py-4 px-4 font-semibold text-gray-900">{{ emp.nom }}</td>
+            <td class="py-4 px-4 text-gray-500">{{ emp.email }}</td>
+            <td class="py-4 px-4 text-gray-700">{{ emp.poste }}</td>
+            <td class="py-4 px-4"><span class="bg-gray-100 text-gray-700 text-xs font-bold px-3 py-1 rounded-full">{{ emp.departement }}</span></td>
+            <td class="py-4 px-4">
+              <span [ngClass]="emp.statut === 'Actif' ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600'" class="text-xs font-bold px-3 py-1 rounded-full">
+                {{ emp.statut }}
+              </span>
+            </td>
+            <td class="py-4 px-4 text-right space-x-2">
+              <button (click)="toggleEmployeeStatus(emp)" class="text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 rounded-xl transition">
+                {{ emp.statut === 'Actif' ? 'Suspendre' : 'Activer' }}
+              </button>
+              <button (click)="deleteEmployee(emp.id)" class="text-xs font-semibold bg-red-50 hover:bg-red-100 text-red-600 px-3 py-2 rounded-xl transition">
+                Supprimer
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredEmployees.length === 0">
+            <td colspan="6" class="py-8 text-center text-gray-400 text-sm">Aucun employé trouvé pour cette recherche.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- MODAL DE CRÉATION (RH ou Employé) -->
+  <div *ngIf="showAddModal" class="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl border border-gray-100">
+      <h3 class="text-xl font-bold text-gray-900 mb-4">
+        {{ modalType === 'rh' ? 'Créer un utilisateur RH' : 'Ajouter un nouvel employé' }}
+      </h3>
+      
+      <!-- Formulaire RH -->
+      <div *ngIf="modalType === 'rh'" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nom complet</label>
+          <input type="text" [(ngModel)]="newRh.nom" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition" placeholder="Ex: Sarah Connor">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Adresse Email</label>
+          <input type="email" [(ngModel)]="newRh.email" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition" placeholder="sarah.rh@fy-computing.com">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Rôle</label>
+          <select [(ngModel)]="newRh.role" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition">
+            <option value="Responsable RH">Responsable RH</option>
+            <option value="Assistant RH">Assistant RH</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Formulaire Employé -->
+      <div *ngIf="modalType === 'employee'" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Nom complet</label>
+          <input type="text" [(ngModel)]="newEmployee.nom" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition" placeholder="Ex: Paul Martin">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Adresse Email</label>
+          <input type="email" [(ngModel)]="newEmployee.email" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition" placeholder="paul.m@fy-computing.com">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Poste occupé</label>
+          <input type="text" [(ngModel)]="newEmployee.poste" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition" placeholder="Ex: Développeur Backend">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Département</label>
+          <select [(ngModel)]="newEmployee.departement" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:border-blue-600 text-sm transition">
+            <option value="Tech">Tech</option>
+            <option value="Design">Design</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-4 mt-8">
+        <button (click)="closeAddModal()" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium text-sm py-3 rounded-xl transition">
+          Annuler
+        </button>
+        <button (click)="createEntity()" class="w-1/2 bg-gray-900 hover:bg-blue-600 text-white font-medium text-sm py-3 rounded-xl transition shadow-lg">
+          Enregistrer
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

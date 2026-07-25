@@ -1,0 +1,17 @@
+@if (errorMessage) {
+  <p style="color: red;">{{ errorMessage }}</p>
+}
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+  </div>
+
+  <div>
+    <label>Mot de passe:</label>
+    <input type="password" formControlName="password">
+  </div>
+
+  <button type="submit" [disabled]="loginForm.invalid">Connexion</button>
+</form>
